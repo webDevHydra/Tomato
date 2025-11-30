@@ -1,0 +1,292 @@
+/* customer-globals.css
+   Improved spacing + dark theme + class-targeting for your Customer app
+   Drop-in — import in layout/_app and hard-refresh. */
+
+/* Optional: keep if you use Tailwind. If not, harmless. */
+@import "tailwindcss";
+
+/* -- theme variables -- */
+:root {
+  --bg-1: #071225;
+  --bg-2: #0f1b29;
+  --panel: rgba(255,255,255,0.02);
+  --muted: rgba(230,238,248,0.65);
+  --muted-2: rgba(230,238,248,0.45);
+  --accent-from: #ff8a3d;
+  --accent-to: #ff3b5b;
+  --accent: linear-gradient(90deg,var(--accent-from),var(--accent-to));
+  --glass-border: rgba(255,255,255,0.04);
+  --card-shadow: 0 16px 48px rgba(2,6,23,0.7);
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --transition: 220ms cubic-bezier(.2,.9,.2,1);
+  --max-width: 1200px;
+  --search-height: 48px;
+  --header-height: 76px;
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+html,body,#__next{height:100%;margin:0}
+body{
+  margin:0;
+  background: linear-gradient(180deg,var(--bg-1), var(--bg-2));
+  color: #e6eef8;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  line-height:1.4;
+  font-size:15px;
+}
+
+/* container helpers used in your components */
+.max-w-7xl{max-width:var(--max-width);margin:0 auto}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.py-8{padding-top:2rem;padding-bottom:2rem}
+.flex{display:flex}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.relative{position:relative}
+
+/* Header / glass card */
+.glass-card {
+  height: var(--header-height);
+  display:flex;
+  align-items:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  padding: 0 1rem;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+}
+
+/* Brand / hero text */
+.h1-hero{font-weight:900; font-size:20px; letter-spacing:-0.02em; margin:0}
+.headName{font-size:15px; font-weight:800; margin:0}
+
+/* search area */
+.searchInput1{position:relative; width:100%}
+.searchInput1 .search-enhanced,
+.searchInput1 input[type="text"],
+.searchInput1 input[type="search"]{
+  width:100%;
+  height: var(--search-height);
+  padding: 12px 18px 12px 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));
+  color: #e6eef8;
+  outline:none;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.5);
+  transition: box-shadow var(--transition), transform var(--transition);
+  font-size:15px;
+}
+.searchInput1 input::placeholder{ color: var(--muted-2); }
+.searchInput1 svg{ position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted-2); }
+
+/* small icon buttons */
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:8px;
+  border-radius:12px;
+  border:0;
+  background: rgba(255,255,255,0.02);
+  color: #e6eef8;
+  cursor:pointer;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.45);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.icon-btn:hover{ transform:translateY(-3px); box-shadow: 0 18px 48px rgba(2,6,23,0.6) }
+.icon-btn:active{ transform:translateY(-1px) }
+
+/* accent button */
+.btn-accent{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 14px; border-radius:12px;
+  background: var(--accent);
+  color:white; font-weight:600; border:0;
+  box-shadow: 0 18px 48px rgba(255,80,80,0.12);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn-accent:hover{ transform:translateY(-3px); }
+
+/* veg toggle */
+.veg-button{ background: linear-gradient(180deg,#10b981,#059669); color:white }
+
+/* layout: main */
+main.max-w-7xl{ padding-top:18px; padding-bottom:48px; }
+
+/* hero/promo section */
+.hero.card-compact{ display:flex; gap:18px; align-items:stretch; margin-top:16px }
+.hero-left{ flex:1; padding:18px 14px; display:flex; flex-direction:column; gap:12px }
+.hero-title{ font-size:28px; font-weight:800; color:#fff; margin:0 }
+.hero-sub{ color:var(--muted-2) }
+
+/* chips */
+.chips-row{display:flex; gap:10px; flex-wrap:wrap}
+.chips-row .chip{
+  padding:8px 12px; border-radius:999px; background: rgba(255,255,255,0.02);
+  color:var(--muted); border:1px solid rgba(255,255,255,0.02); cursor:pointer;
+}
+.chips-row .chip.active{ background: var(--accent); color:white; box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 8px 30px rgba(255,80,80,0.08) }
+
+/* promo card */
+.promo-card{
+  width:320px; min-width:260px; border-radius:16px; padding:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+  border:1px solid rgba(255,255,255,0.03); box-shadow: 0 18px 48px rgba(2,6,23,0.6);
+}
+
+/* grid layout for restaurants & menu */
+.grid { display:grid; gap:18px; }
+.grid-cols-1{ grid-template-columns: repeat(1, minmax(0,1fr)); }
+@media(min-width:768px){ .md\:grid-cols-2{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media(min-width:1024px){ .lg\:grid-cols-3{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+/* restaurant card (outer) — targets classes used in code */
+.bg-white{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03)); }
+.rounded-2xl{ border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); box-shadow: 0 18px 48px rgba(2,6,23,0.6); transition: transform var(--transition), box-shadow var(--transition) }
+.rounded-2xl:hover{ transform: translateY(-8px) }
+
+/* image area */
+.relative.h-48{ height:12rem; position:relative; overflow:hidden }
+.relative.h-32{ height:8rem; position:relative; overflow:hidden }
+.object-cover{ object-fit:cover }
+
+/* veg badge / icon in top-left of images */
+.absolute.top-3.left-3 .leaf, .veg-badge, .leaf {
+  pointer-events:none;
+}
+.leaf, .veg-badge {
+  position:absolute; left:12px; top:12px; width:36px; height:36px; border-radius:10px;
+  background: linear-gradient(180deg,#10b981,#059669);
+  display:flex; align-items:center; justify-content:center; box-shadow: 0 8px 20px rgba(2,6,23,0.6);
+  color:white;
+}
+
+/* card content */
+.p-4{ padding:16px }
+.card h3{ font-size:18px; margin:0 0 6px; color:#e9f2ff }
+.card p{ margin:0 0 8px; color:var(--muted-2); font-size:14px }
+.card .price{ color:var(--accent-from); font-weight:700 }
+
+/* add button inside card */
+.bg-gradient-to-r{ /* fallback in case markup uses same class */ }
+.add-btn {
+  padding:10px 14px; border-radius:12px; font-weight:700;
+  background: var(--accent); color:#fff; border:0;
+  box-shadow: 0 14px 40px rgba(255,80,80,0.12);
+}
+
+/* drawer / modal overlays */
+.fixed.inset-0{ position:fixed; inset:0 }
+.backdrop-blur-sm{ backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6)}
+
+/* (continued) */
+
+/* overlay/backdrop */
+.backdrop-blur-sm {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* drawer/panel layout (cart, orders) */
+.fixed.right-0 {
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+.max-w-md { max-width: 420px; width: 100%; }
+
+.shadow-2xl {
+  box-shadow: 0 30px 80px rgba(2,6,23,0.75);
+}
+
+/* cart item row */
+.flex.items-center.gap-4 {
+  gap: 16px;
+}
+.w-16 { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; }
+.rounded-xl { border-radius: 12px; }
+
+/* small controls */
+.w-8 { width: 32px; height: 32px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; }
+.btn-small {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:8px; border-radius:8px; border:0; cursor:pointer;
+}
+
+/* checkout modal center panel */
+.bg-white.dark\:bg-gray-800 {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+  border-radius: 18px;
+  padding: 20px;
+  color: #e6eef8;
+}
+
+/* Orders modal list */
+.border-2 { border-width: 2px; border-color: rgba(255,255,255,0.03); }
+.rounded-2xl { border-radius: 18px; }
+
+/* Auth modal inputs */
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+  color: #e6eef8;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* badges / status pills used across UI */
+.px-3 { padding-left:12px; padding-right:12px; }
+.py-1 { padding-top:6px; padding-bottom:6px; }
+.rounded-full { border-radius:999px; }
+
+/* small text utilities */
+.text-xs { font-size: 12px; color: var(--muted-2); }
+.text-sm { font-size: 14px; }
+
+/* order list card spacing */
+.space-y-4 > * + * { margin-top: 16px; }
+
+/* image-fallback helper */
+.image-fallback { width:100%; height:100%; object-fit:cover; display:block }
+
+/* helper for empty states */
+.text-center { text-align:center; }
+
+/* responsiveness — tighten spacing on mobile */
+@media (max-width: 640px) {
+  .glass-card { padding: 0 12px; height:64px; }
+  .h1-hero { font-size:18px; }
+  .searchInput1 .search-enhanced { height:44px; padding-left:40px; }
+  .promo-card { display:none; } /* hide promo on tiny screens to reduce clutter */
+  .hero.card-compact { flex-direction:column; gap:12px; }
+  main.max-w-7xl { padding-left:12px; padding-right:12px; }
+  .grid { gap:12px; }
+}
+
+/* helpful debug outlines (enable during dev by uncommenting) */
+/* * { outline: 0.5px dashed rgba(255,255,255,0.03); } */
+
+/* small nice-to-have utilities you used in components */
+.hidden { display:none; }
+.cursor-pointer { cursor:pointer; }
+.mb-4 { margin-bottom: 16px; }
+.mt-4 { margin-top: 16px; }
+
+/* final polish: ensure svg icons inside buttons are vertically centered */
+button svg, .icon-btn svg { vertical-align: middle; }
+
+/* end of file */
+

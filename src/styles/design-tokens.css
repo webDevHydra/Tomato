@@ -1,0 +1,54 @@
+/* styles/design-tokens.css - supplemental visual helpers */
+:root{
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.06);
+  --card: rgba(255,255,255,0.02);
+  --accent-from: #fb923c; /* orange-400 */
+  --accent-to:   #ef4444; /* red-500 */
+}
+
+/* small reusable glass card */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+}
+
+/* subtle elevated card */
+.card-elev {
+  box-shadow: 0 8px 30px rgba(2,6,23,0.12);
+  border-radius: 1rem;
+}
+
+/* pill badge */
+.badge {
+  padding: .25rem .6rem;
+  border-radius: 9999px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+/* consistent icon button */
+.icon-btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:.75rem;
+}
+
+/* gradient accent used in CTA buttons */
+.btn-accent {
+  background: linear-gradient(90deg,var(--accent-from),var(--accent-to));
+  color: white;
+  box-shadow: 0 8px 28px rgba(239,68,68,0.12);
+}
+
+/* small responsive helpers */
+@media (min-width:1024px){
+  .max-content-lg{ max-width:1100px; margin-left:auto;margin-right:auto; }
+}
+
+/* tiny typographic tweak for headings */
+.h1-fancy{
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+}
